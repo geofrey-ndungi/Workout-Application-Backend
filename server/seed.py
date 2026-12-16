@@ -4,8 +4,10 @@ from app import app
 from models import *
 from datetime import date, timedelta
 
+# we means workout exercise.
+
 def seed_database():
-    """Seed the database with sample data."""
+    """Seeding the database with sample data."""
     
     with app.app_context():
         # Clear existing data
@@ -185,7 +187,7 @@ def seed_database():
         db.session.commit()
         print(f"✓ Created {len(workout_exercises)} workout-exercise associations")
         
-        print("\n✅ Database seeded successfully!")
+        print("\n Database seeded successfully!")
         print(f"Total exercises: {Exercise.query.count()}")
         print(f"Total workouts: {Workout.query.count()}")
         print(f"Total workout-exercise associations: {WorkoutExercise.query.count()}")
