@@ -450,13 +450,6 @@ curl -X POST http://localhost:5555/workouts/1/exercises/1/workout_exercises \
   -d '{"sets":3,"reps":12}'
 ```
 
-## Future Enhancements
 
-- Update endpoints for modifying existing workouts and exercises
-- Authentication and authorization for individual trainers
-- Performance metrics and workout analytics
-- REST API pagination for large datasets
-- More comprehensive test suite
-- OpenAPI/Swagger documentation
 
 
