@@ -423,33 +423,5 @@ The `seed.py` file creates sample data including:
 
 Run `python seed.py` to populate or refresh the database.
 
-## Testing
-
-To test endpoints manually, use curl or Postman:
-
-```bash
-# Get all workouts
-curl http://localhost:5555/workouts
-
-# Get a specific workout
-curl http://localhost:5555/workouts/1
-
-# Create a workout
-curl -X POST http://localhost:5555/workouts \
-  -H "Content-Type: application/json" \
-  -d '{"date":"2026-04-15","duration_minutes":30,"notes":"Quick session"}'
-
-# Create an exercise
-curl -X POST http://localhost:5555/exercises \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Lunges","category":"Lower Body","equipment_needed":false}'
-
-# Add exercise to workout
-curl -X POST http://localhost:5555/workouts/1/exercises/1/workout_exercises \
-  -H "Content-Type: application/json" \
-  -d '{"sets":3,"reps":12}'
-```
-
-
 
 
