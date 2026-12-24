@@ -95,8 +95,8 @@ class ExerciseDetailSchema(Schema):
     name = fields.Str()
     category = fields.Str()
     equipment_needed = fields.Bool()
-    workouts = fields.Nested(
-        lambda: WorkoutSchema(only=['id', 'date', 'duration_minutes', 'notes']),
-        many=True,
-        dump_only=True
-    )
+    workouts = fields.Method('get_workouts', dump_only=True)
+
+    def get_workouts(self, exercise):
+        workout_schema = WorkoutSchema(only=['id', 'date', 'duration_minutes', 'notes'])
+        return [workout_schema.dump(link.workout) for link in exercise.workout_exercises]

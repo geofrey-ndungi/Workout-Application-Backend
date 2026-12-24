@@ -38,54 +38,74 @@ server/
 
 ### Setup
 
-1. **Clone this repository**
-  
+Run all commands below from the project root unless otherwise noted.
 
-2. **Create and activate a virtual environment**
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd Workout-Application-Backend
+   ```
+
+2. **Create a virtual environment**
    ```bash
    python3 -m venv .venv
-   source .venv/bin/activate 
    ```
 
-3. **Install dependencies**
+3. **Activate the virtual environment**
+
+   On Linux or macOS:
    ```bash
-   pip install -r Pipfile
-   # Or if using pipenv:
-   pipenv install
+   source .venv/bin/activate
    ```
 
-4. **Navigate to server directory**
+   On Windows (PowerShell):
+   ```powershell
+   .venv\Scripts\Activate.ps1
+   ```
+
+   When activated, `(.venv)` appears at the beginning of your terminal prompt.
+
+4. **Install dependencies**
+   ```bash
+   python -m pip install --upgrade pip
+   python -m pip install \
+     Flask==2.2.2 \
+     Flask-Migrate==3.1.0 \
+     Flask-SQLAlchemy==3.0.3 \
+     Werkzeug==2.2.2 \
+     importlib-metadata==6.0.0 \
+     importlib-resources==5.10.0 \
+     ipdb==0.13.9 \
+     marshmallow==3.20.1
+   ```
+
+   Do not use `pip install -r Pipfile`; `Pipfile` is used by Pipenv and is not a pip requirements file.
+
+5. **Create and seed the database**
    ```bash
    cd server
-   ```
-
-5. **Run database migrations**
-   ```bash
-   flask db upgrade head
-   ```
-
-6. **Seed the database with sample data**
-   ```bash
+   export FLASK_APP=app.py
+   flask db upgrade
    python seed.py
+   cd ..
    ```
 
 ## Running the Application
 
-### Start the development server
+From the project root:
+
 ```bash
+source .venv/bin/activate
 cd server
-source ../.venv/bin/activate  # Activate virtual environment if not already active
 python app.py
 ```
 
-The API will be available at `http://localhost:5555`
+The API will be available at `http://localhost:5555`.
 
-### Using Flask CLI
+To stop the server, press `Ctrl+C`. To leave the virtual environment:
+
 ```bash
-cd server
-export FLASK_APP=app.py
-export FLASK_ENV=development
-flask run
+deactivate
 ```
 
 ## API Endpoints
